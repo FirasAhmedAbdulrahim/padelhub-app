@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>PadelHub connection test</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#2b2b2b;color:#dcdccc;font:17px/1.4 -apple-system,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 32px;max-width:640px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:20px}
+button{font:inherit;font-weight:600;color:#dcdccc;background:#3f3f3f;border:1px solid #6f6f6f;border-radius:14px;padding:14px;min-height:52px;width:100%;margin:6px 0;touch-action:manipulation}
+button.main{background:#dfe48a;color:#222}button:disabled{opacity:.4}[hidden]{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pt{font-size:20px;min-height:170px}.pt b{display:block;font-size:72px;line-height:1.1}
+#pa{background:#5a3535}#pb{background:#35523a}.ok{color:#9fd49f}.bad{color:#e8a0a0}
+canvas,video{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:12px;background:#111}
+pre{white-space:pre-wrap;font-size:13px;background:#1f1f1f;padding:10px;border-radius:10px}#code{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<h1>PadelHub connection test</h1>
+<div id="offline">Saving for offline use...</div>
+<section id="home">
+<button id="host" class="main">Start a match on this device</button>
+<button id="join">Join from this device</button>
+</section>
+<section id="pair" hidden>
+<h2 id="qrtitle"></h2><canvas id="qr"></canvas><textarea id="code" readonly aria-hidden="true" tabindex="-1"></textarea>
+<button id="scanreply" class="main">2. Scan the code it shows back</button>
+<button class="back">Back</button>
+</section>
+<section id="scan" hidden>
+<h2 id="scanmsg">Point the camera at the other screen</h2><video id="video" playsinline muted></video>
+<button id="flip">Use the other camera</button><button class="back">Back</button>
+</section>
+<section id="match" hidden>
+<p><span id="role"></span> &middot; <span id="link"></span><br><span id="pend"></span></p>
+<div class="two"><button id="pa" class="pt">Team A<b id="a">0</b></button><button id="pb" class="pt">Team B<b id="b">0</b></button></div>
+<button id="take" class="main" hidden>Host is gone: keep the score here</button>
+<button id="burst">Send 100 test points</button><p id="result"></p>
+<button id="add">Connect another device</button><button id="rejoin">Scan a host again</button>
+</section>
+<button id="copy">Share the report</button><button id="reset">Clear this test</button>
+<pre id="notes"></pre>
+<script src="vendor/qrcode.js"></script><script src="vendor/jsQR.js"></script><script type="module" src="app.js"></script>
+</body>
+</html>
