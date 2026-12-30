@@ -1,6 +1,6 @@
 const PREFIX = 'padelhub-play-';
-const CACHE = PREFIX + '8ecd888abfe0';
-const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","theme-init.js","assets/index-YEibH63-.js","assets/index-CyTqDhm8.css"];
+const CACHE = PREFIX + '6206883c1632';
+const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","theme-init.js","assets/index-B70A7wzm.js","assets/Evening-CjkAE3Ho.js","assets/Night-CkkIY7Ru.js","assets/NightSetup-DD_h_wKL.js","assets/index-Cykj8agv.css","assets/libre-caslon-text-700-HQ46S0NF.woff2"];
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
